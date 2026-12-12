@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz MBS – Biomateriali</title>
+<meta name="description" content="Simulazione d'esame a crocette di Meccanica dei Biomateriali e delle Strutture">
+<meta name="theme-color" content="#1d3557">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Quiz MBS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HOME -->
+<section id="home" class="screen">
+  <header class="hero">
+    <div class="hero-badge">MBS</div>
+    <h1>Quiz Biomateriali</h1>
+    <p>Meccanica dei Biomateriali e delle Strutture</p>
+  </header>
+
+  <div class="card exam-card">
+    <h2>Simulazione d'esame</h2>
+    <ul class="facts">
+      <li><strong>30</strong><span>domande</span></li>
+      <li><strong>30</strong><span>minuti</span></li>
+      <li><strong>18</strong><span>per superarla</span></li>
+    </ul>
+    <p class="hint">Domande a caso, 4 risposte, una sola giusta. +1 se giusta, 0 se sbagliata o vuota. La correzione arriva alla fine.</p>
+  </div>
+
+  <div class="card">
+    <h3>Lezioni incluse</h3>
+    <div id="lesson-list" class="lesson-list"></div>
+    <p id="pool-info" class="hint"></p>
+  </div>
+
+  <button id="btn-start" class="btn btn-primary btn-big">Inizia la simulazione</button>
+  <button id="btn-resume" class="btn btn-secondary btn-big hidden">Riprendi la simulazione in corso</button>
+
+  <div id="history-card" class="card hidden">
+    <h3>Ultimi risultati</h3>
+    <ol id="history" class="history"></ol>
+  </div>
+
+  <p class="foot">Funziona anche offline. Per averla come app: <span id="install-hint"></span></p>
+</section>
+
+<!-- ESAME -->
+<section id="exam" class="screen hidden">
+  <div class="topbar">
+    <button id="btn-quit" class="icon-btn" aria-label="Abbandona">✕</button>
+    <div class="counter"><span id="q-num">1</span>/<span id="q-tot">30</span></div>
+    <div id="timer" class="timer">30:00</div>
+    <button id="btn-submit" class="btn btn-small">Consegna</button>
+  </div>
+  <div id="strip" class="strip" role="tablist" aria-label="Domande"></div>
+
+  <main class="question-area">
+    <div id="q-meta" class="q-meta"></div>
+    <h2 id="q-text" class="q-text"></h2>
+    <div id="options" class="options"></div>
+  </main>
+
+  <nav class="bottombar">
+    <button id="btn-prev" class="btn btn-secondary">‹ Indietro</button>
+    <button id="btn-next" class="btn btn-primary">Avanti ›</button>
+  </nav>
+</section>
+
+<!-- RISULTATO -->
+<section id="result" class="screen hidden">
+  <div id="verdict" class="verdict">
+    <div class="score"><span id="score">0</span><small>/30</small></div>
+    <div id="verdict-text" class="verdict-text"></div>
+    <div id="verdict-sub" class="verdict-sub"></div>
+  </div>
+
+  <div class="card">
+    <h3>Per lezione</h3>
+    <div id="by-lesson" class="by-lesson"></div>
+  </div>
+
+  <div class="actions">
+    <button id="btn-again" class="btn btn-primary">Nuova simulazione</button>
+    <button id="btn-home" class="btn btn-secondary">Home</button>
+  </div>
+
+  <div class="review-head">
+    <h3>Correzione</h3>
+    <div class="seg">
+      <button id="f-wrong" class="seg-btn active">Sbagliate</button>
+      <button id="f-all" class="seg-btn">Tutte</button>
+    </div>
+  </div>
+  <div id="review" class="review"></div>
+</section>
+
+<!-- DIALOGO -->
+<div id="dialog" class="dialog hidden" role="dialog" aria-modal="true">
+  <div class="dialog-box">
+    <p id="dialog-text"></p>
+    <div class="dialog-actions">
+      <button id="dialog-no" class="btn btn-secondary">Annulla</button>
+      <button id="dialog-yes" class="btn btn-primary">Conferma</button>
+    </div>
+  </div>
+</div>
+
+<script src="domande.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
