@@ -44,6 +44,12 @@
   <button id="btn-start" class="btn btn-primary btn-big">Inizia la simulazione</button>
   <button id="btn-resume" class="btn btn-secondary btn-big hidden">Riprendi la simulazione in corso</button>
 
+  <button id="btn-map" class="card map-card">
+    <span class="map-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span><span class="map-card-t">Mappa concettuale</span><span id="map-info" class="map-card-s"></span></span>
+    <span class="chev">›</span>
+  </button>
+
   <div id="history-card" class="card hidden">
     <h3>Ultimi risultati</h3>
     <ol id="history" class="history"></ol>
@@ -102,6 +108,20 @@
   <div id="review" class="review"></div>
 </section>
 
+<!-- MAPPA -->
+<section id="map" class="screen hidden">
+  <div class="map-head">
+    <div class="map-top">
+      <button id="map-back" class="icon-btn" aria-label="Torna alla Home">‹</button>
+      <h2>Mappa concettuale</h2>
+    </div>
+    <input id="map-search" class="map-search" type="search" placeholder="Cerca un concetto (es. martensite)" autocomplete="off">
+    <div id="map-tabs" class="map-tabs"></div>
+  </div>
+  <div id="map-body" class="map-body"></div>
+  <button id="map-return" class="map-return hidden"></button>
+</section>
+
 <!-- DIALOGO -->
 <div id="dialog" class="dialog hidden" role="dialog" aria-modal="true">
   <div class="dialog-box">
@@ -114,6 +134,8 @@
 </div>
 
 <script src="domande.js"></script>
+<script src="mappa.js"></script>
 <script src="app.js"></script>
+<script src="mappa-ui.js"></script>
 </body>
 </html>

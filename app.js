@@ -279,9 +279,10 @@ $("btn-home").onclick = () => { show("home"); renderHome(); };
 $("f-wrong").onclick = () => { filtro = "wrong"; renderRisultato(); };
 $("f-all").onclick = () => { filtro = "all"; renderRisultato(); };
 
-// tasto Indietro di Android durante l'esame
+// tasto Indietro di Android: durante l'esame chiede conferma, dalla mappa torna alla Home
 window.addEventListener("popstate", () => {
   if (esame) { history.pushState({ esame: true }, ""); $("btn-quit").click(); }
+  else if (!$("map").classList.contains("hidden")) { show("home"); renderHome(); }
 });
 
 /* ---------- avvio ---------- */
