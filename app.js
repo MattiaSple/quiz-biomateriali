@@ -6,7 +6,7 @@ const SOGLIA = 18;
 const LETTERE = ["A", "B", "C", "D"];
 const K_ESAME = "mbs_esame_v1";
 const K_STORICO = "mbs_storico_v1";
-const K_LEZIONI = "mbs_lezioni_v1";
+const K_LEZIONI = "mbs_lezioni_v2";
 
 const $ = (id) => document.getElementById(id);
 const D = DATI.domande;
