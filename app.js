@@ -6,7 +6,8 @@ const SOGLIA = 18;
 const LETTERE = ["A", "B", "C", "D"];
 const K_ESAME = "mbs_esame_v1";
 const K_STORICO = "mbs_storico_v1";
-const K_LEZIONI = "mbs_lezioni_v2";
+const K_LEZIONI = "mbs_lezioni_v2";      // vecchio formato: lezioni incluse (solo 1-5)
+const K_ESCLUSE = "mbs_lezioni_escluse"; // lezioni tolte: quelle nuove partono attive
 
 const $ = (id) => document.getElementById(id);
 const D = DATI.domande;
@@ -54,8 +55,13 @@ function chiedi(testo, conferma = "Conferma") {
 
 /* ---------- home ---------- */
 function lezioniScelte() {
-  const s = load(K_LEZIONI, null);
-  return Array.isArray(s) && s.length ? s : L.map((_, i) => i);
+  let escluse = load(K_ESCLUSE, null);
+  if (!Array.isArray(escluse)) {
+    const vecchie = load(K_LEZIONI, null);
+    escluse = Array.isArray(vecchie) && vecchie.length ? [0, 1, 2, 3, 4].filter((i) => !vecchie.includes(i)) : [];
+  }
+  const s = L.map((_, i) => i).filter((i) => !escluse.includes(i));
+  return s.length ? s : L.map((_, i) => i);
 }
 
 function renderHome() {
@@ -69,7 +75,7 @@ function renderHome() {
       `<span class="l-title">${lz.titolo}</span></span>`;
     b.onclick = () => {
       if (scelte.has(i)) { if (scelte.size > 1) scelte.delete(i); } else scelte.add(i);
-      save(K_LEZIONI, [...scelte].sort());
+      save(K_ESCLUSE, L.map((_, j) => j).filter((j) => !scelte.has(j)));
       renderHome();
     };
     box.appendChild(b);

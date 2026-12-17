@@ -1,5 +1,5 @@
 // Cache per l'uso offline. Cambia VERSIONE a ogni aggiornamento delle domande o dell'app.
-const VERSIONE = "quiz-mbs-v4";
+const VERSIONE = "quiz-mbs-v5";
 const FILE = ["./", "index.html", "style.css", "app.js", "domande.js", "mappa.js", "mappa-ui.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
